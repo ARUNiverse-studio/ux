@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      (function() {
+        try {
+          var originalFetch = window.fetch || self.fetch || (typeof globalThis !== 'undefined' ? globalThis.fetch : null);
+          if (originalFetch) {
+            var currentFetch = originalFetch;
+            var descriptor = {
+              get: function() {
+                return currentFetch;
+              },
+              set: function(val) {
+                // Ignore silent or warn, but don't throw TypeError
+                currentFetch = val || originalFetch;
+              },
+              configurable: true,
+              enumerable: true
+            };
+            try {
+              Object.defineProperty(window, 'fetch', descriptor);
+            } catch (e) {}
+            try {
+              Object.defineProperty(self, 'fetch', descriptor);
+            } catch (e) {}
+            if (typeof globalThis !== 'undefined') {
+              try {
+                Object.defineProperty(globalThis, 'fetch', descriptor);
+              } catch (e) {}
+            }
+          }
+        } catch (e) {
+          console.warn("Could not patch fetch descriptor:", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,6 @@
+{
+  "name": "Arun - UX Portfolio",
+  "description": "An interactive, iOS glassmorphic portfolio for Arun, a UX Engineer and Human-Computer Interaction specialist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
